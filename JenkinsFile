@@ -2,22 +2,22 @@ pipeline {
     agent any
 
     stages {
-        stage('Clone Repo') {
+        stage('Checkout Code') {
             steps {
-                git 'https://github.com/Aaditi-2004/login_form.git'
+                checkout scm
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t login-app .'
+                bat 'docker build -t login-app .'
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh '''
-                docker rm -f login-container || true
+                bat '''
+                docker rm -f login-container || exit 0
                 docker run -d -p 5000:5000 --name login-container login-app
                 '''
             }
